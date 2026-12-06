@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "seconds": 55.839,
+  "requests": 114,
+  "response_body_bytes": 540257,
+  "network_received_bytes": 1101612,
+  "network_sent_bytes": 357240,
+  "records": 67,
+  "development_minutes": null,
+  "scheduled_time": "05:00 Asia/Yekaterinburg",
+  "schedule_published": false,
+  "records_per_minute": 71.9926932788911,
+  "error_test": {
+    "status": "error",
+    "http_status": 404,
+    "notification": "Lab5 request failed: 404",
+    "channel": "n8n execution log"
+  },
+  "assembly_and_validation_seconds": 724.78,
+  "assembly_measurement_start": "2026-12-05T16:25:06.653306+00:00",
+  "assembly_measurement_end": "2026-12-05T16:37:11.433588+00:00",
+  "assembly_measurement_scope": "First workflow file creation through final n8n export; includes test runs, excludes earlier preparation"
+}

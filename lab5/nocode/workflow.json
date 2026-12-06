@@ -1,0 +1,775 @@
+[
+  {
+    "updatedAt": "2026-12-05T16:25:24.663Z",
+    "createdAt": "2026-12-05T16:25:24.663Z",
+    "id": "lab5QuotesTagsV4",
+    "name": "Lab 5 - Quotes by tags - variant 4",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "id": "65986852-74f6-4a02-a43a-29617feb2a8a",
+        "name": "Manual run",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "days",
+                "triggerAtHour": 5
+              }
+            ]
+          }
+        },
+        "id": "2a46d44e-9c10-42d7-a3df-5ec63ff6b9d0",
+        "name": "Daily 05-00",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          200
+        ]
+      },
+      {
+        "parameters": {
+          "url": "https://quotes.toscrape.com/",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "User-Agent",
+                "value": "lab5-student/1.0 (educational use)"
+              }
+            ]
+          },
+          "options": {
+            "timeout": 20000,
+            "response": {
+              "response": {
+                "responseFormat": "text",
+                "outputPropertyName": "data"
+              }
+            },
+            "batching": {
+              "batch": {
+                "batchSize": 1,
+                "batchInterval": 300
+              }
+            },
+            "redirect": {
+              "redirect": {
+                "followRedirects": false
+              }
+            }
+          }
+        },
+        "id": "6e14dbd1-3164-4043-af95-f4ba6844df3c",
+        "name": "Home page",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          240,
+          0
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000,
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "extractHtmlContent",
+          "sourceData": "json",
+          "dataPropertyName": "data",
+          "extractionValues": {
+            "values": [
+              {
+                "key": "tag_url",
+                "cssSelector": "a.tag",
+                "returnValue": "attribute",
+                "returnArray": true,
+                "attribute": "href"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "c9f94858-cbe7-442c-813d-853c0ffc9c59",
+        "name": "Tag links",
+        "type": "n8n-nodes-base.html",
+        "typeVersion": 1.2,
+        "position": [
+          460,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "tag_url",
+          "options": {}
+        },
+        "id": "d932c90a-e243-47c3-a8ce-812d8d8b410f",
+        "name": "Split tags",
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          680,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "removeDuplicateInputItems",
+          "compare": "selectedFields",
+          "fieldsToCompare": "tag_url",
+          "options": {}
+        },
+        "id": "2be9790d-e581-4d52-b532-4f04d039fdf4",
+        "name": "Unique tags",
+        "type": "n8n-nodes-base.removeDuplicates",
+        "typeVersion": 2,
+        "position": [
+          900,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "url": "={{ \"https://quotes.toscrape.com\" + $json.tag_url }}",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "User-Agent",
+                "value": "lab5-student/1.0 (educational use)"
+              }
+            ]
+          },
+          "options": {
+            "timeout": 20000,
+            "response": {
+              "response": {
+                "responseFormat": "text",
+                "outputPropertyName": "data"
+              }
+            },
+            "batching": {
+              "batch": {
+                "batchSize": 1,
+                "batchInterval": 300
+              }
+            },
+            "pagination": {
+              "pagination": {
+                "paginationMode": "responseContainsNextURL",
+                "nextURL": "={{ \"https://quotes.toscrape.com\" + ($response.body.match(/<li class=\"next\">[\\s\\S]*?href=\"([^\"]+)\"/)?.[1] || \"\") }}",
+                "paginationCompleteWhen": "other",
+                "completeExpression": "={{ !$response.body.includes('class=\"next\"') }}",
+                "limitPagesFetched": true,
+                "maxRequests": 10,
+                "requestInterval": 500
+              }
+            },
+            "redirect": {
+              "redirect": {
+                "followRedirects": false
+              }
+            }
+          }
+        },
+        "id": "b9629e2d-2c0a-45cb-8e31-743b7b33cb7c",
+        "name": "Tag pages",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1120,
+          0
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000,
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "extractHtmlContent",
+          "sourceData": "json",
+          "dataPropertyName": "data",
+          "extractionValues": {
+            "values": [
+              {
+                "key": "card",
+                "cssSelector": ".quote",
+                "returnValue": "html",
+                "returnArray": true
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "192c5434-edbf-4388-8798-1ef3df7e6cd9",
+        "name": "Quote cards",
+        "type": "n8n-nodes-base.html",
+        "typeVersion": 1.2,
+        "position": [
+          1340,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "card",
+          "options": {}
+        },
+        "id": "24102e9d-6659-4940-a331-2f6560fc0d01",
+        "name": "Split quotes",
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          1560,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "extractHtmlContent",
+          "sourceData": "json",
+          "dataPropertyName": "card",
+          "extractionValues": {
+            "values": [
+              {
+                "key": "text",
+                "cssSelector": ".text",
+                "returnValue": "text",
+                "returnArray": false
+              },
+              {
+                "key": "author",
+                "cssSelector": ".author",
+                "returnValue": "text",
+                "returnArray": false
+              },
+              {
+                "key": "tags",
+                "cssSelector": ".tags a.tag",
+                "returnValue": "text",
+                "returnArray": true
+              },
+              {
+                "key": "href",
+                "cssSelector": "a[href*='/author/']",
+                "returnValue": "attribute",
+                "returnArray": false,
+                "attribute": "href"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "d69b2c17-4a61-497a-ba0c-8dd7828b1dc2",
+        "name": "Quote fields",
+        "type": "n8n-nodes-base.html",
+        "typeVersion": 1.2,
+        "position": [
+          1780,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "removeDuplicateInputItems",
+          "compare": "selectedFields",
+          "fieldsToCompare": "author,text",
+          "options": {}
+        },
+        "id": "010af0ff-ae5e-4b03-9c74-081679307338",
+        "name": "Unique quotes",
+        "type": "n8n-nodes-base.removeDuplicates",
+        "typeVersion": 2,
+        "position": [
+          2000,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "batchSize": 5,
+          "options": {}
+        },
+        "id": "dda8cb56-9234-4d47-9c1f-a03a3674741c",
+        "name": "Batch of 5",
+        "type": "n8n-nodes-base.splitInBatches",
+        "typeVersion": 3,
+        "position": [
+          2220,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "url": "={{ \"https://quotes.toscrape.com\" + $json.href.replace(/\\/?$/, \"/\") }}",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "User-Agent",
+                "value": "lab5-student/1.0 (educational use)"
+              }
+            ]
+          },
+          "options": {
+            "timeout": 20000,
+            "response": {
+              "response": {
+                "responseFormat": "text",
+                "outputPropertyName": "data"
+              }
+            },
+            "batching": {
+              "batch": {
+                "batchSize": 1,
+                "batchInterval": 300
+              }
+            },
+            "redirect": {
+              "redirect": {
+                "followRedirects": false
+              }
+            }
+          }
+        },
+        "id": "1ea38edc-d258-4e9b-af94-1b5b452609b0",
+        "name": "Author page",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2440,
+          180
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000,
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "extractHtmlContent",
+          "sourceData": "json",
+          "dataPropertyName": "data",
+          "extractionValues": {
+            "values": [
+              {
+                "key": "born_date",
+                "cssSelector": ".author-born-date",
+                "returnValue": "text",
+                "returnArray": false
+              },
+              {
+                "key": "born_location",
+                "cssSelector": ".author-born-location",
+                "returnValue": "text",
+                "returnArray": false
+              },
+              {
+                "key": "biography",
+                "cssSelector": ".author-description",
+                "returnValue": "text",
+                "returnArray": false
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "bd06af4b-6f56-46b0-8dbb-295b7dbc53ee",
+        "name": "Author fields",
+        "type": "n8n-nodes-base.html",
+        "typeVersion": 1.2,
+        "position": [
+          2660,
+          180
+        ]
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "bbb757a1-dd9a-461a-ac35-d3cb7992c4b3",
+                "name": "text",
+                "value": "={{ $('Unique quotes').item.json.text.replace(/\\s+/g,' ').trim() }}",
+                "type": "string"
+              },
+              {
+                "id": "42c26884-3568-486a-9319-24e1bdb2ab80",
+                "name": "author",
+                "value": "={{ $('Unique quotes').item.json.author.trim() }}",
+                "type": "string"
+              },
+              {
+                "id": "547950c2-1ae6-4eb0-8128-e6bc63f317d7",
+                "name": "tags",
+                "value": "={{ JSON.stringify($('Unique quotes').item.json.tags.map(tag => tag.trim().toLowerCase())) }}",
+                "type": "string"
+              },
+              {
+                "id": "96d73bee-880d-4c19-a448-c9f837e388c2",
+                "name": "born_date",
+                "value": "={{ DateTime.fromFormat($json.born_date.trim(), 'MMMM d, yyyy', {locale:'en',zone:'UTC'}).toISODate() }}",
+                "type": "string"
+              },
+              {
+                "id": "06d005a1-5ee1-4f10-b7ec-d9527b1553a7",
+                "name": "born_location",
+                "value": "={{ $json.born_location.trim() }}",
+                "type": "string"
+              },
+              {
+                "id": "d4e48035-4cdb-40d2-9769-91930aff7e44",
+                "name": "biography",
+                "value": "={{ $json.biography.replace(/\\s+/g,' ').trim() }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "9d5a4554-51d9-475d-a23a-902f2eab5979",
+        "name": "Clean fields",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          2880,
+          180
+        ]
+      },
+      {
+        "parameters": {
+          "resume": "timeInterval",
+          "amount": 1,
+          "unit": "seconds"
+        },
+        "id": "c34c1c48-4f81-4fd8-8962-7e8a7d957842",
+        "name": "Pause between batches",
+        "type": "n8n-nodes-base.wait",
+        "typeVersion": 1.1,
+        "position": [
+          3100,
+          180
+        ],
+        "webhookId": "9df96ef9-3cec-4051-8909-a96fcac705eb"
+      },
+      {
+        "parameters": {
+          "operation": "csv",
+          "options": {
+            "fileName": "nocode_result.csv",
+            "headerRow": true
+          }
+        },
+        "id": "db7afe6a-321f-45f5-9234-d7d89bb541c5",
+        "name": "CSV result",
+        "type": "n8n-nodes-base.convertToFile",
+        "typeVersion": 1.1,
+        "position": [
+          2440,
+          -120
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "write",
+          "fileName": "/home/node/.n8n-files/lab5/nocode_result.csv",
+          "options": {}
+        },
+        "id": "7948b6f1-aeda-4247-ab7f-0837adacd119",
+        "name": "Save CSV",
+        "type": "n8n-nodes-base.readWriteFile",
+        "typeVersion": 1,
+        "position": [
+          2660,
+          -120
+        ]
+      },
+      {
+        "parameters": {
+          "errorMessage": "={{ \"Lab5 request failed: \" + ($json.error?.message || $json.error || $json.message || \"unknown error\") }}"
+        },
+        "id": "148ff37d-d038-4f1b-9cf1-0cb9d6d7c7ba",
+        "name": "Error notification",
+        "type": "n8n-nodes-base.stopAndError",
+        "typeVersion": 1,
+        "position": [
+          1560,
+          420
+        ]
+      }
+    ],
+    "connections": {
+      "Home page": {
+        "main": [
+          [
+            {
+              "node": "Tag links",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Error notification",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Tag pages": {
+        "main": [
+          [
+            {
+              "node": "Quote cards",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Error notification",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Author page": {
+        "main": [
+          [
+            {
+              "node": "Author fields",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Error notification",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Manual run": {
+        "main": [
+          [
+            {
+              "node": "Home page",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Daily 05-00": {
+        "main": [
+          [
+            {
+              "node": "Home page",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Tag links": {
+        "main": [
+          [
+            {
+              "node": "Split tags",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split tags": {
+        "main": [
+          [
+            {
+              "node": "Unique tags",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Unique tags": {
+        "main": [
+          [
+            {
+              "node": "Tag pages",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Quote cards": {
+        "main": [
+          [
+            {
+              "node": "Split quotes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split quotes": {
+        "main": [
+          [
+            {
+              "node": "Quote fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Quote fields": {
+        "main": [
+          [
+            {
+              "node": "Unique quotes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Unique quotes": {
+        "main": [
+          [
+            {
+              "node": "Batch of 5",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Author fields": {
+        "main": [
+          [
+            {
+              "node": "Clean fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Clean fields": {
+        "main": [
+          [
+            {
+              "node": "Pause between batches",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Pause between batches": {
+        "main": [
+          [
+            {
+              "node": "Batch of 5",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "CSV result": {
+        "main": [
+          [
+            {
+              "node": "Save CSV",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Batch of 5": {
+        "main": [
+          [
+            {
+              "node": "CSV result",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Author page",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "timezone": "Asia/Yekaterinburg",
+      "saveDataSuccessExecution": "all",
+      "saveDataErrorExecution": "all",
+      "saveExecutionProgress": true
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "8bf7a5fe-e0c5-49ff-83a5-d67210411816",
+    "activeVersionId": null,
+    "versionCounter": 4,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-05T16:25:24.666Z",
+        "createdAt": "2026-12-05T16:25:24.666Z",
+        "role": "workflow:owner",
+        "workflowId": "lab5QuotesTagsV4",
+        "projectId": "AcwmeaemSuqlCN6H",
+        "project": {
+          "updatedAt": "2026-11-22T11:06:42.928Z",
+          "createdAt": "2026-11-22T11:05:10.272Z",
+          "id": "AcwmeaemSuqlCN6H",
+          "name": "AdminAdmin1 AdminAdmin1 <tyver9@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "10e8c144-ad2d-4f81-b78c-62c99a186259"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]

@@ -1,0 +1,4 @@
+format,bytes,read_ms,columns_ms,date_type,code_type,code_value
+CSV,151700,3.693,3.131,str,int64,1000
+JSONL,228636,11.233,12.145,"datetime64[us, UTC]",int64,1000
+Parquet,22074,3.451,2.774,"datetime64[us, UTC]",str,01000
