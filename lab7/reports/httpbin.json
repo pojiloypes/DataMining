@@ -1,0 +1,26 @@
+{
+  "run_id": "httpbin_9f20d548",
+  "log": "run_httpbin_9f20d548.jsonl",
+  "requests": 2,
+  "codes": {
+    "503": 2
+  },
+  "error_percent": 100.0,
+  "deny_percent": 0.0,
+  "retries": 1,
+  "median_ms": 602.0000000007713,
+  "p95_ms": 974.6000000030108,
+  "traffic": 0,
+  "not_modified": 0,
+  "breaker_activations": 1,
+  "incidents": 0,
+  "records": 0,
+  "dropped": 0,
+  "seconds": 1.9060000000026776,
+  "avg_bytes": 0.0,
+  "alerts": [
+    "error_percent",
+    "breaker_activations"
+  ],
+  "status": "red"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.scrapethissite.com/robots.txt",
+    "status": 304,
+    "can_fetch": true,
+    "crawl_delay": 0,
+    "request_rate": null,
+    "sitemaps": []
+  },
+  {
+    "url": "https://api.worldbank.org/robots.txt",
+    "status": 404,
+    "can_fetch": true,
+    "crawl_delay": 0,
+    "request_rate": null,
+    "sitemaps": []
+  }
+]

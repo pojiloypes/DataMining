@@ -1,0 +1,11 @@
+{
+  "base": "https://www.scrapingcourse.com",
+  "status": 200,
+  "can_fetch": {
+    "/javascript-rendering": true,
+    "/ajax/products/json": true
+  },
+  "crawl_delay": null,
+  "request_rate": null,
+  "sitemaps": []
+}

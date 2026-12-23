@@ -1,0 +1,24 @@
+{
+  "run_id": "C_5d2995e5",
+  "log": "run_C_5d2995e5.jsonl",
+  "requests": 3,
+  "codes": {
+    "200": 2,
+    "304": 1
+  },
+  "error_percent": 0.0,
+  "deny_percent": 0.0,
+  "retries": 0,
+  "median_ms": 47.0000000022992,
+  "p95_ms": 60.500000001775334,
+  "traffic": 166,
+  "not_modified": 1,
+  "breaker_activations": 0,
+  "incidents": 0,
+  "records": 12,
+  "dropped": 0,
+  "seconds": 2.2030000000013388,
+  "avg_bytes": 55.333333333333336,
+  "alerts": [],
+  "status": "green"
+}

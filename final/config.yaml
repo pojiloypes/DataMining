@@ -1,0 +1,26 @@
+html:
+  url: https://www.scrapethissite.com/pages/simple/
+api:
+  base: https://api.worldbank.org/v2
+  years: '2015:2024'
+  indicators:
+    population: SP.POP.TOTL
+    gdp_per_capita: NY.GDP.PCAP.CD
+  per_page: 1000
+http:
+  user_agent: 'final-student/1.0 (educational use; contact: tyver9@gmail.com)'
+  rate: 1
+  jitter: 0.25
+  attempts: 3
+  timeout: 20
+  breaker_threshold: 3
+  breaker_pause: 30
+quality:
+  min_countries: 200
+  min_observations: 500
+  max_duplicates: 0
+  max_missing: 0
+  max_rejects: 0.10
+  min_join_coverage: 0.85
+  max_volume_change: 0.20
+schedule: '0 6 * * 1'

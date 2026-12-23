@@ -1,0 +1,11 @@
+{
+  "base": "https://books.toscrape.com",
+  "status": 404,
+  "can_fetch": {
+    "/catalogue/page-1.html": true,
+    "/catalogue/page-2.html": true
+  },
+  "crawl_delay": null,
+  "request_rate": null,
+  "sitemaps": []
+}

@@ -1,0 +1,27 @@
+{
+  "run_id": "blocked_09eb7e1d",
+  "log": "run_blocked_09eb7e1d.jsonl",
+  "requests": 1,
+  "codes": {
+    "200": 1
+  },
+  "error_percent": 0.0,
+  "deny_percent": 0.0,
+  "retries": 0,
+  "median_ms": 139.076,
+  "p95_ms": 139.076,
+  "traffic": 62,
+  "not_modified": 0,
+  "breaker_activations": 0,
+  "incidents": 1,
+  "records": 0,
+  "dropped": 0,
+  "seconds": 1.110000000000582,
+  "avg_bytes": 62.0,
+  "alerts": [
+    "incidents",
+    "history_records",
+    "history_avg_bytes"
+  ],
+  "status": "red"
+}

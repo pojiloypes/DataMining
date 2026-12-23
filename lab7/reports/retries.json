@@ -1,0 +1,31 @@
+{
+  "run_id": "retries_3929495f",
+  "log": "run_retries_3929495f.jsonl",
+  "requests": 9,
+  "codes": {
+    "429": 3,
+    "200": 3,
+    "401": 1,
+    "404": 1,
+    "403": 1
+  },
+  "error_percent": 66.66666666666666,
+  "deny_percent": 44.44444444444444,
+  "retries": 3,
+  "median_ms": 47.0000000022992,
+  "p95_ms": 56.600000002072186,
+  "traffic": 998,
+  "not_modified": 0,
+  "breaker_activations": 0,
+  "incidents": 1,
+  "records": 0,
+  "dropped": 0,
+  "seconds": 8.828000000001339,
+  "avg_bytes": 110.88888888888889,
+  "alerts": [
+    "error_percent",
+    "deny_percent",
+    "incidents"
+  ],
+  "status": "red"
+}

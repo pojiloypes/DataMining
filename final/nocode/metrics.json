@@ -1,0 +1,15 @@
+{
+  "node_execution_ms": {
+    "Manual run": 1,
+    "Get World Bank countries": 847,
+    "HTTP OK": 22,
+    "Country rows": 41,
+    "CSV": 13,
+    "Save CSV": 6
+  },
+  "country_rows": 217,
+  "execution_status": "success",
+  "execution_seconds": 0.938,
+  "ui_execution_id": 32,
+  "ui_execution_seconds": 0.885
+}

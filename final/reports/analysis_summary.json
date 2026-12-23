@@ -1,0 +1,27 @@
+{
+  "joined_rows": 2070,
+  "joined_countries": 211,
+  "latest_countries": 199,
+  "comparable_countries": 199,
+  "population_growth_median": 10.037061814304993,
+  "gdp_growth_median": 36.25695722419977,
+  "correlation": -0.3252306989492919,
+  "area": [
+    {
+      "area_group": "До 100 тыс. км²",
+      "count": 100,
+      "median": 16230.579941738251
+    },
+    {
+      "area_group": "100 тыс. — 1 млн км²",
+      "count": 70,
+      "median": 4194.734001362231
+    },
+    {
+      "area_group": "Больше 1 млн км²",
+      "count": 29,
+      "median": 6567.04822105359
+    }
+  ],
+  "integrity": "ok"
+}

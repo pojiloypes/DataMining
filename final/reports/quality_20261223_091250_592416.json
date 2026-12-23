@@ -1,0 +1,26 @@
+{
+  "status": "green",
+  "metrics": {
+    "countries": 248,
+    "observations": 4259,
+    "duplicates": 0,
+    "missing": 0.0,
+    "rejects": 0.018082788671023965,
+    "join_coverage": 0.8669354838709677,
+    "positive_values": 1.0,
+    "valid_years": 1.0,
+    "volume_change": 0
+  },
+  "checks": {
+    "countries": true,
+    "observations": true,
+    "duplicates": true,
+    "missing": true,
+    "rejects": true,
+    "join_coverage": true,
+    "positive_values": true,
+    "valid_years": true,
+    "volume_change": true
+  },
+  "failures": []
+}

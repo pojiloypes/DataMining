@@ -1,0 +1,23 @@
+{
+  "run_id": "A_f6404c5e",
+  "log": "run_A_f6404c5e.jsonl",
+  "requests": 5,
+  "codes": {
+    "200": 5
+  },
+  "error_percent": 0.0,
+  "deny_percent": 0.0,
+  "retries": 0,
+  "median_ms": 46.999999998661224,
+  "p95_ms": 59.80000000199652,
+  "traffic": 4525,
+  "not_modified": 0,
+  "breaker_activations": 0,
+  "incidents": 0,
+  "records": 12,
+  "dropped": 0,
+  "seconds": 1.0779999999977008,
+  "avg_bytes": 905.0,
+  "alerts": [],
+  "status": "green"
+}

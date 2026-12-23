@@ -1,0 +1,36 @@
+{
+  "run_id": "20261223_104452_959054",
+  "log": "run_20261223_104452_959054.jsonl",
+  "requests": 10,
+  "codes": {
+    "304": 8,
+    "200": 1,
+    "404": 1
+  },
+  "error_percent": 0.0,
+  "retries": 0,
+  "median_ms": 125.0,
+  "p95_ms": 763.4999999996579,
+  "traffic": 11512,
+  "not_modified": 8,
+  "breaker_activations": 0,
+  "seconds": 9.6720000000023,
+  "batch_id": "20261223_104452_959054",
+  "countries": 248,
+  "observations": 4259,
+  "collected": 4507,
+  "rejected": 83,
+  "reject_percent": 1.8082788671023964,
+  "duplicates": 0,
+  "quality_status": "green",
+  "volume_change": 0.0,
+  "database": {
+    "countries": 248,
+    "observations": 4259
+  },
+  "resumed": false,
+  "failures": [],
+  "mart_updated": true,
+  "alerts": [],
+  "status": "green"
+}

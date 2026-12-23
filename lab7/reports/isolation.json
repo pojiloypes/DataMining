@@ -1,0 +1,79 @@
+[
+  {
+    "run_id": "worker_3e291d0a",
+    "log": "run_worker_3e291d0a.jsonl",
+    "requests": 3,
+    "codes": {
+      "503": 2,
+      "200": 1
+    },
+    "error_percent": 66.66666666666666,
+    "deny_percent": 0.0,
+    "retries": 1,
+    "median_ms": 62.000000001717126,
+    "p95_ms": 62.000000001717126,
+    "traffic": 105,
+    "not_modified": 0,
+    "breaker_activations": 1,
+    "incidents": 0,
+    "records": 0,
+    "dropped": 0,
+    "seconds": 2.2189999999973224,
+    "avg_bytes": 35.0,
+    "alerts": [
+      "error_percent",
+      "breaker_activations"
+    ],
+    "status": "red"
+  },
+  {
+    "run_id": "worker_7aac2109",
+    "log": "run_worker_7aac2109.jsonl",
+    "requests": 5,
+    "codes": {
+      "200": 5
+    },
+    "error_percent": 0.0,
+    "deny_percent": 0.0,
+    "retries": 0,
+    "median_ms": 62.000000001717126,
+    "p95_ms": 62.000000001717126,
+    "traffic": 1303,
+    "not_modified": 0,
+    "breaker_activations": 0,
+    "incidents": 0,
+    "records": 0,
+    "dropped": 0,
+    "seconds": 4.15599999999904,
+    "avg_bytes": 260.6,
+    "alerts": [],
+    "status": "green"
+  },
+  {
+    "run_id": "circuit_0c99c7fe",
+    "log": "run_circuit_0c99c7fe.jsonl",
+    "requests": 3,
+    "codes": {
+      "503": 2,
+      "200": 1
+    },
+    "error_percent": 66.66666666666666,
+    "deny_percent": 0.0,
+    "retries": 1,
+    "median_ms": 45.9999999984575,
+    "p95_ms": 46.89999999864085,
+    "traffic": 344,
+    "not_modified": 0,
+    "breaker_activations": 1,
+    "incidents": 0,
+    "records": 0,
+    "dropped": 0,
+    "seconds": 3.436999999998079,
+    "avg_bytes": 114.66666666666667,
+    "alerts": [
+      "error_percent",
+      "breaker_activations"
+    ],
+    "status": "red"
+  }
+]

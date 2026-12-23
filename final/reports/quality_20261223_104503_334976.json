@@ -1,0 +1,33 @@
+{
+  "status": "red",
+  "metrics": {
+    "countries": 248,
+    "observations": 0,
+    "duplicates": 0,
+    "missing": 0.0,
+    "rejects": 0.008,
+    "join_coverage": 0.0,
+    "positive_values": 0,
+    "valid_years": 0,
+    "volume_change": 1.0
+  },
+  "checks": {
+    "countries": true,
+    "observations": false,
+    "duplicates": true,
+    "missing": true,
+    "rejects": true,
+    "join_coverage": false,
+    "positive_values": false,
+    "valid_years": false,
+    "volume_change": false
+  },
+  "failures": [
+    "observations",
+    "join_coverage",
+    "positive_values",
+    "valid_years",
+    "volume_change",
+    "api: Запрос не выполнен: https://httpbin.org/status/503 / 503"
+  ]
+}

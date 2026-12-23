@@ -1,0 +1,31 @@
+{
+  "run_id": "20261223_090609_970332",
+  "log": "run_20261223_090609_970332.jsonl",
+  "requests": 5,
+  "codes": {
+    "200": 4,
+    "404": 1
+  },
+  "error_percent": 0.0,
+  "retries": 0,
+  "median_ms": 625.0,
+  "p95_ms": 787.599999998929,
+  "traffic": 32467,
+  "not_modified": 0,
+  "breaker_activations": 0,
+  "seconds": 5.0,
+  "paused": true,
+  "batch_id": "20261223_090609_970332",
+  "progress": {
+    "country": {
+      "page": 2,
+      "complete": true
+    },
+    "population": {
+      "page": 2,
+      "complete": false
+    }
+  },
+  "alerts": [],
+  "status": "paused"
+}

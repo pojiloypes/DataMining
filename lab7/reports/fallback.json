@@ -1,0 +1,23 @@
+{
+  "run_id": "fallback_178710f8",
+  "log": "run_fallback_178710f8.jsonl",
+  "requests": 2,
+  "codes": {
+    "200": 2
+  },
+  "error_percent": 0.0,
+  "deny_percent": 0.0,
+  "retries": 0,
+  "median_ms": 70.96049999933061,
+  "p95_ms": 92.52494999993307,
+  "traffic": 2746,
+  "not_modified": 0,
+  "breaker_activations": 0,
+  "incidents": 0,
+  "records": 12,
+  "dropped": 0,
+  "seconds": 1.5469999999986612,
+  "avg_bytes": 1373.0,
+  "alerts": [],
+  "status": "green"
+}

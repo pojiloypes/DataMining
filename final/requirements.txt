@@ -1,0 +1,8 @@
+requests
+beautifulsoup4
+pandas
+pyarrow
+pydantic>=2,<3
+PyYAML
+matplotlib
+ipykernel

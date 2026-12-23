@@ -1,0 +1,25 @@
+{
+  "run_id": "real_2a8cca1f",
+  "log": "run_real_2a8cca1f.jsonl",
+  "requests": 26,
+  "codes": {
+    "200": 24,
+    "302": 1,
+    "204": 1
+  },
+  "error_percent": 0.0,
+  "deny_percent": 0.0,
+  "retries": 0,
+  "median_ms": 1728.0745,
+  "p95_ms": 4842.461,
+  "traffic": 1763684,
+  "not_modified": 0,
+  "breaker_activations": 0,
+  "incidents": 0,
+  "records": 12,
+  "dropped": 0,
+  "seconds": 12.79700000000048,
+  "avg_bytes": 67834.0,
+  "alerts": [],
+  "status": "green"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "mechanism": "conditional",
+    "requests_before": 3,
+    "requests_after": 3,
+    "bytes_before": 4292,
+    "bytes_after": 0,
+    "saving_percent": 100.0
+  },
+  {
+    "mechanism": "gzip",
+    "requests_before": 3,
+    "requests_after": 3,
+    "bytes_before": 4292,
+    "bytes_after": 1004,
+    "saving_percent": 76.6076421248835
+  },
+  {
+    "mechanism": "incremental",
+    "requests_before": 3,
+    "requests_after": 1,
+    "bytes_before": 4292,
+    "bytes_after": 162,
+    "saving_percent": 96.22553588070829
+  }
+]

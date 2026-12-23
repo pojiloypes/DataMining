@@ -1,0 +1,23 @@
+{
+  "run_id": "B_232ff5a5",
+  "log": "run_B_232ff5a5.jsonl",
+  "requests": 5,
+  "codes": {
+    "200": 5
+  },
+  "error_percent": 0.0,
+  "deny_percent": 0.0,
+  "retries": 0,
+  "median_ms": 46.999999998661224,
+  "p95_ms": 61.99999999807915,
+  "traffic": 4525,
+  "not_modified": 0,
+  "breaker_activations": 0,
+  "incidents": 0,
+  "records": 12,
+  "dropped": 0,
+  "seconds": 4.188000000001921,
+  "avg_bytes": 905.0,
+  "alerts": [],
+  "status": "green"
+}

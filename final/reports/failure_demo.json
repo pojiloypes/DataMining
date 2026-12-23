@@ -1,0 +1,12 @@
+{
+  "returncode": 1,
+  "before": {
+    "country_year.parquet": "4e40af120ce7d5a7540ad9b0c21bf89f1533b521cbac36514d8cdf760c66b9c3",
+    "year_summary.parquet": "db99ad5a9c05df40f5c8b06420dbd5ac0e3a10069344dd09ba7cea75cd323e71"
+  },
+  "after": {
+    "country_year.parquet": "4e40af120ce7d5a7540ad9b0c21bf89f1533b521cbac36514d8cdf760c66b9c3",
+    "year_summary.parquet": "db99ad5a9c05df40f5c8b06420dbd5ac0e3a10069344dd09ba7cea75cd323e71"
+  },
+  "mart_unchanged": true
+}

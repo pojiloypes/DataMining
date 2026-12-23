@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261223_104503_334976",
+  "html_done": true,
+  "api": {
+    "country": {
+      "page": 2,
+      "complete": true
+    },
+    "population": {
+      "page": 4,
+      "complete": true
+    },
+    "gdp_per_capita": {
+      "page": 4,
+      "complete": true
+    }
+  },
+  "complete": true
+}

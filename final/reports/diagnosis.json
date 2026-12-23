@@ -1,0 +1,15 @@
+{
+  "url": "https://www.scrapethissite.com/pages/simple/",
+  "static_cards": 250,
+  "static_text": true,
+  "xhr": [
+    "https://ad.doubleclick.net/ccm/s/collect",
+    "https://www.google-analytics.com/g/collect",
+    "https://www.google-analytics.com/j/collect",
+    "https://www.google.com/ccm/collect",
+    "https://www.google.com/rmkt/collect/950945448/"
+  ],
+  "browser_js": 250,
+  "browser_no_js": 250,
+  "browser_needed": false
+}

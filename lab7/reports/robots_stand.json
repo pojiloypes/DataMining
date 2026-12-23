@@ -1,0 +1,13 @@
+{
+  "base": "http://127.0.0.1:62267",
+  "status": 200,
+  "can_fetch": {
+    "/catalog": true,
+    "/api": true
+  },
+  "crawl_delay": 1,
+  "request_rate": null,
+  "sitemaps": [
+    "/sitemap.json"
+  ]
+}
